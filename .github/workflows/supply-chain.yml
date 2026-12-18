@@ -24,8 +24,8 @@ env:
   # Dependabot cannot bump these, so raise them by hand when a scanner
   # release lands; a stale pin under-reports advisories just as a stale
   # cache did.
-  CARGO_AUDIT_VERSION: "0.22.2"
-  CARGO_DENY_VERSION: "0.20.2"
+  CARGO_AUDIT_VERSION: "0.23.0"
+  CARGO_DENY_VERSION: "0.22.3"
 
 jobs:
   security-audit:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@6190aa5fb88a88ee71c12769924bbe63a9ab152e # 1.96.0
+      - uses: dtolnay/rust-toolchain@9681addb66443584de5037dd6593c03758c0f8d0 # 1.96.0
       # Cache only the tool binary: caching all of ~/.cargo/bin would also
       # capture the runner image's rustup proxy shims (cargo, rustc, ...)
       # and restore stale copies over a freshly configured toolchain.
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@6190aa5fb88a88ee71c12769924bbe63a9ab152e # 1.96.0
+      - uses: dtolnay/rust-toolchain@9681addb66443584de5037dd6593c03758c0f8d0 # 1.96.0
       # See the cargo-audit cache above: only the tool binary is cached.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
