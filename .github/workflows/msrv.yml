@@ -38,4 +38,5 @@ jobs:
           key: ${{ runner.os }}-rust-1.96.0-msrv-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-rust-1.96.0-msrv-
-      - run: cargo check --locked --workspace --all-targets --features test-support
+      # rust-toolchain.toml pins the development compiler.
+      - run: cargo +1.96.0 check --locked --workspace --all-targets --features test-support
