@@ -1,5 +1,9 @@
 [files]
 extend-exclude = ["Cargo.lock", "target/"]
 
+[default]
+# Keep the spelling of the maintainer's full name.
+extend-ignore-re = ['\bNoy Itzikowitz\b']
+
 [default.extend-words]
 # Add project-specific identifiers that typos flags incorrectly.
