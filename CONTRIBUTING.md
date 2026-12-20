@@ -9,34 +9,42 @@ https://github.com/praxis-proxy/conventions/blob/main/docs/conventions.md
 
 ## Getting Started
 
-1. Fork the repository and clone your fork
-2. Install pre-commit hooks: `make setup-hooks`
-3. Build and test: `make build && make test`
-4. Run every gate locally before pushing: `make all`
+1. Fork the repository and clone your fork.
+2. Install the [development tools] and configure Git to sign commits with
+   GPG or SSH. The pre-commit hook checks that `commit.gpgsign` is `true`.
+3. Run `make setup-hooks` in your clone to install the hook.
+4. Build and test with `make build && make test`.
+5. Before pushing, run `make all` to build, lint, test and audit Forge.
 
-Requirements are listed in [docs/development.md].
-
-[docs/development.md]:
-https://github.com/praxis-proxy/conventions/blob/main/docs/development.md
+[development tools]:
+https://github.com/praxis-proxy/conventions/blob/main/docs/development.md#requirements
 
 ## Picking Up an Issue
 
-Only issues a maintainer has triaged (given a milestone
-and added to a project board) are open for contributors
-to take, and only at `Medium` or `Low` priority. Urgent
-and high-priority work is assigned by maintainers. If you
-self-assign something outside these rules, a bot unassigns
-it and points you back here. See [Picking Up Work] for the
-full policy.
+Before taking an [open Forge issue], check that it has a milestone and
+appears on a project board. [Picking Up Work] requires both. If either is
+missing, ask a maintainer to triage the issue first.
 
+Forge's [triage workflow] updates labels only. It can add `triage/accepted`
+when a milestone is set, even if the issue is missing a project board.
+It does not check or remove assignees.
+
+Use the [priority] field to choose which issue to work on first. Check the
+assignees and linked pull requests to avoid duplicating work. If the issue
+is available, assign yourself or leave a comment asking a maintainer to
+assign you.
+
+[open Forge issue]: https://github.com/praxis-proxy/forge/issues
 [Picking Up Work]:
 https://github.com/praxis-proxy/conventions/blob/main/docs/development.md#picking-up-work
+[priority]:
+https://github.com/praxis-proxy/conventions/blob/main/docs/development.md#priority
+[triage workflow]: .github/workflows/issue-triage.yaml
 
 ## Larger Changes
 
-Features that span multiple PRs, introduce new
-architectural patterns, or affect the public interface
-go through the [proposal process].
+For larger changes, start with an issue. If maintainers ask for a written
+proposal, follow the [proposal process] before implementing the change.
 
 [proposal process]: https://github.com/praxis-proxy/enhancements/blob/main/docs/process.md
 
@@ -44,7 +52,8 @@ go through the [proposal process].
 
 Follow the shared [PR conventions] when preparing a pull request.
 
-- A maximum added lines count of production code (tests, docs, examples excluded)
+- At most 750 added lines of production code, excluding tests, docs, examples,
+  benchmarks, `Cargo.toml` and `Cargo.lock`
 - A `Signed-off-by` trailer on every commit (`git commit -s`)
 - Cryptographically signed commits (GPG or SSH)
 - Human authorship: commits authored or signed-off by tools are rejected
